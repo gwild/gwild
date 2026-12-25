@@ -19,9 +19,9 @@ jobs:
       - name: Generate ASCII art from profile image
         shell: bash
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install pillow
-          python3 ./scripts/image_to_ascii.py --input ./profile.jpg --output ./ascii-art.txt --width 40 --height 25
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet pillow
+          .venv/bin/python ./scripts/image_to_ascii.py --input ./profile.jpg --output ./ascii-art.txt --width 40 --height 25
       - name: Generate SVG templates
         shell: pwsh
         run: ./New-ProfileSvg.ps1
